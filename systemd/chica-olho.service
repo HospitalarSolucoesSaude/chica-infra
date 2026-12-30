@@ -1,0 +1,15 @@
+[Unit]
+Description=CHICA - Olho (rpa-server + Chromium sem tela :8791)
+After=network-online.target apache2.service
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/var/www/chica/backend/rpa-server
+EnvironmentFile=/etc/chica/rpa.env
+ExecStart=/usr/bin/node --experimental-websocket server.mjs
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

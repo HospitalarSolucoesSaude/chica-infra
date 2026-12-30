@@ -1,0 +1,16 @@
+[Unit]
+Description=CHICA Comercial V13B Autentique Sandbox Webhook Receiver (DEV Only)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/raro-autentique-webhook-v13b
+UMask=0077
+ExecStart=/usr/bin/python3 -Bu /home/ubuntu/raro-autentique-webhook-v13b/servidor_webhook13.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

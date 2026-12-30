@@ -1,0 +1,16 @@
+[Unit]
+Description=CHICA - cerebro (LiteLLM proxy :4000, so localhost; sem Ollama, API)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/var/www/chica/backend/ops/litellm
+EnvironmentFile=/var/www/chica/backend/ops/litellm/.env
+Environment=PYTHONIOENCODING=utf-8
+ExecStart=/opt/chica/venvs/litellm/bin/litellm --config /var/www/chica/backend/ops/litellm/config.yaml --port 4000 --host 127.0.0.1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

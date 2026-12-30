@@ -1,0 +1,15 @@
+[Unit]
+Description=CHICA - OCR (RapidOCR/pypdf :5001, so localhost)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/var/www/chica/backend/ops/ocr
+Environment=PYTHONIOENCODING=utf-8
+ExecStart=/opt/chica/venvs/ocr/bin/python app.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

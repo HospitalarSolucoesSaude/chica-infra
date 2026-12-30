@@ -1,0 +1,13 @@
+[Unit]
+Description=CHICA - Laravel fila (queue:work)
+After=network-online.target mysql.service
+
+[Service]
+User=www-data
+WorkingDirectory=/var/www/chica/backend
+ExecStart=/usr/bin/php7.4 artisan queue:work --sleep=2 --tries=1 --timeout=120
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

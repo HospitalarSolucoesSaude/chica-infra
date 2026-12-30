@@ -1,0 +1,21 @@
+[Unit]
+Description=Chica Autonoma v2.2 Central Brain (359 ERP Playbooks)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/chica/autonoma-v2
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=8125
+EnvironmentFile=-/var/www/chica/backend/.env
+EnvironmentFile=-/var/www/chica/backend/ops/litellm/.env
+EnvironmentFile=-/var/www/chica/autonoma-v2/.env
+ExecStart=/usr/bin/node /var/www/chica/autonoma-v2/serverErpV2Standalone.mjs
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

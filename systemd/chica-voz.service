@@ -1,0 +1,16 @@
+[Unit]
+Description=CHICA - Voz (transcricao/whisper :5002, so localhost)
+After=network-online.target chica-litellm.service
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/var/www/chica/backend/ops/voz
+Environment=PYTHONIOENCODING=utf-8
+Environment=HF_HOME=/var/www/chica/backend/ops/voz/models/hf
+ExecStart=/opt/chica/venvs/voz/bin/python app.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

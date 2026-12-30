@@ -1,0 +1,13 @@
+[Unit]
+Description=CHICA - Laravel agendador (schedule:work)
+After=network-online.target mysql.service
+
+[Service]
+User=www-data
+WorkingDirectory=/var/www/chica/backend
+ExecStart=/usr/bin/php7.4 artisan schedule:work
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

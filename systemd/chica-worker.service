@@ -1,0 +1,15 @@
+[Unit]
+Description=CHICA - worker sem tela (executa tarefas pela tela, health :8793)
+After=network-online.target apache2.service chica-olho.service
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/var/www/chica/backend/ops/headless
+EnvironmentFile=/etc/chica/worker.env
+ExecStart=/usr/bin/node --experimental-websocket worker.mjs
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=CHICA - sidecar %i (so localhost)
+After=network-online.target mysql.service chica-litellm.service
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/var/www/chica/backend/ops/%i
+EnvironmentFile=/etc/chica/sidecars.env
+ExecStart=/opt/chica/venvs/sidecars/bin/python app.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=CHICA - janela do olho (Chromium sem tela, CDP :43117, perfil proprio)
+After=network-online.target apache2.service
+Wants=network-online.target
+Before=chica-olho.service
+
+[Service]
+User=ubuntu
+Environment=LD_LIBRARY_PATH=/opt/chica/libs/usr/lib/x86_64-linux-gnu
+ExecStart=/opt/chica/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --remote-debugging-port=43117 --remote-debugging-address=127.0.0.1 --user-data-dir=/opt/chica/chrome-profile --no-first-run --no-default-browser-check --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-features=MemorySaverMode,Freezing --disable-dev-shm-usage --no-sandbox --window-size=1600,900 https://chica.dev.hospitalarsaude.app.br/
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
